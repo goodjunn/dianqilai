@@ -1,12 +1,15 @@
 # 這個公開儲存庫只放網站需要的檔案。預設全部忽略，只允許下面列出的檔案，
 # 避免誤傳測試、示意圖、原始檔或任何私人內容。
 *
-!.gitignore
-!.nojekyll
-!LICENSE
-!index.html
-!og.png
-!icon-renwu-180.png
-!icon-renwu-192.png
-!icon-dongwu-180.png
-!icon-dongwu-192.png
+!/.gitignore
+!/.nojekyll
+!/LICENSE
+!/index.html
+!/og.png
+!/og-dongwu.png
+!/dongwu/
+!/dongwu/index.html
+!/icon-renwu-180.png
+!/icon-renwu-192.png
+!/icon-dongwu-180.png
+!/icon-dongwu-192.png

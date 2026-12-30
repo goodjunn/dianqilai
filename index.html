@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>點起來</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="選餐點、填稱呼就完成，截止前都能自己改。">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6efdf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="點起來">
+<meta property="og:title" content="點起來，一起團訂">
+<meta property="og:description" content="選餐點、填稱呼就完成，截止前都能自己改。">
+<meta property="og:image" content="https://goodjunn.github.io/dianqilai/og.png?v=263fbc37">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="點起來招牌下，店員和客人排成一列">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-renwu-192.png">
+<link rel="apple-touch-icon" href="icon-renwu-180.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;box-sizing:border-box;background:#f6efdf;color:#2b2155;font:1.125rem/1.6 system-ui,"PingFang TC","Noto Sans TC",sans-serif;text-align:center}
+img{image-rendering:pixelated}p{margin:0}
+a{display:inline-block;padding:14px 28px;background:#b92e1a;color:#fff;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #2b2155;outline-offset:3px}
+</style>
+</head>
+<body>
+<img id="ico" src="icon-renwu-192.png" width="96" height="96" alt="">
+<h1 style="margin:0;font-size:1.375rem">正在開啟「點起來」</h1>
+<p>沒有自動開啟時，請按下面的按鈕。</p>
+<a id="go" href="https://script.google.com/macros/s/AKfycbz8hyyvwNd9GNtEK358q-kMVJ0AfJ4iR4x4leYebMclIWQVGjxH0Fy-4fEhHVxPmcYVjg/exec">前往點餐</a>
+<noscript><p>請先開啟瀏覽器的 JavaScript，再重新整理這一頁。</p></noscript>
+<script>
+/* 只會前往下面這一個網址，並且只帶團代碼和風格，其他參數一律不帶 */
+var to = 'https://script.google.com/macros/s/AKfycbz8hyyvwNd9GNtEK358q-kMVJ0AfJ4iR4x4leYebMclIWQVGjxH0Fy-4fEhHVxPmcYVjg/exec', q = new URLSearchParams(location.search), g = q.get('g') || '', st = q.get('style') || '', keep = [];
+if (/^[A-Za-z0-9_-]{1,40}$/.test(g)) keep.push('g=' + g);
+if (/^(renwu|dongwu)$/.test(st)) {
+  keep.push('style=' + st);
+  document.getElementById('ico').src = document.querySelector('link[rel=icon]').href = 'icon-' + st + '-192.png';
+}
+if (keep.length) to += '?' + keep.join('&');
+document.getElementById('go').href = to;
+location.replace(to);
+</script>
+</body>
+</html>
